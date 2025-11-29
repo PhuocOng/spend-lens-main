@@ -1,0 +1,174 @@
+<html lang='en'>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+    <title>Verify Your Account - SpendLens</title>
+    <style>
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        margin: 0;
+        padding: 0;
+        background-color: #f4f4f4;
+      }
+      .container {
+        max-width: 600px;
+        margin: 20px auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      }
+      .header {
+        text-align: center;
+        border-bottom: 2px solid #e9ecef;
+        padding-bottom: 20px;
+        margin-bottom: 30px;
+      }
+      .logo {
+        font-size: 28px;
+        font-weight: bold;
+        color: #2563eb;
+        margin-bottom: 10px;
+      }
+      .content {
+        color: #333333;
+      }
+      .otp-container {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 10px;
+        padding: 30px;
+        text-align: center;
+        margin: 30px 0;
+      }
+      .otp-code {
+        font-size: 36px;
+        font-weight: bold;
+        color: #ffffff;
+        letter-spacing: 8px;
+        margin: 10px 0;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+      .otp-label {
+        color: #ffffff;
+        font-size: 14px;
+        opacity: 0.9;
+        margin-bottom: 20px;
+      }
+      .expiry-info {
+        background-color: #fff3cd;
+        border: 1px solid #ffeaa7;
+        border-radius: 5px;
+        padding: 15px;
+        margin: 20px 0;
+        text-align: center;
+      }
+      .expiry-info strong {
+        color: #856404;
+      }
+      .warning {
+        background-color: #f8d7da;
+        border: 1px solid #f5c6cb;
+        color: #721c24;
+        padding: 15px;
+        border-radius: 5px;
+        margin: 20px 0;
+      }
+      .footer {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid #e9ecef;
+        text-align: center;
+        color: #6c757d;
+        font-size: 14px;
+      }
+      .support-link {
+        color: #2563eb;
+        text-decoration: none;
+      }
+      .support-link:hover {
+        text-decoration: underline;
+      }
+      @media only screen and (max-width: 600px) {
+        .container {
+          margin: 10px;
+          padding: 20px;
+        }
+        .otp-code {
+          font-size: 28px;
+          letter-spacing: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class='container'>
+      <div class='header'>
+        <div class='logo'>💰 SpendLens</div>
+        <p style='margin: 0; color: #6c757d;'>Welcome to Your Personal Finance Manager</p>
+      </div>
+
+      <div class='content'>
+        <h2 style='color: #2563eb; margin-bottom: 20px;'>Hello {{name}}! 👋</h2>
+
+        <p style='margin-bottom: 20px;'>
+          Thank you for signing up with
+          <strong>SpendLens</strong>! We're excited to help you take control of your finances.
+        </p>
+
+        <p style='margin-bottom: 30px;'>
+          To complete your account setup and start your financial journey, please verify your email address using the
+          verification code below:
+        </p>
+
+        <div class='otp-container'>
+          <div class='otp-label'>YOUR VERIFICATION CODE</div>
+          <div class='otp-code'>{{otpCode}}</div>
+        </div>
+
+        <div class='expiry-info'>
+          <strong>⏰ Important:</strong>
+          This verification code will expire in
+          <strong>15 minutes</strong>
+          for your security.
+        </div>
+
+        <p style='margin: 20px 0;'>
+          Simply enter this code in the verification page to activate your account and start managing your expenses with
+          ease.
+        </p>
+
+        <div class='warning'>
+          <strong>🔒 Security Notice:</strong>
+          If you didn't create an account with SpendLens, please ignore this email. Your security is our priority.
+        </div>
+
+        <p style='margin: 30px 0 20px 0;'>
+          Once verified, you'll be able to:
+        </p>
+        <ul style='color: #333; margin-left: 20px;'>
+          <li>Track your daily expenses effortlessly</li>
+          <li>Create and manage budgets</li>
+          <li>Get insights into your spending patterns</li>
+          <li>Set financial goals and track progress</li>
+        </ul>
+
+        <p style='margin-top: 30px;'>
+          Welcome aboard! 🚀
+        </p>
+      </div>
+
+      <div class='footer'>
+        <p style='margin: 10px 0;'>
+          Need help? Contact our support team at
+          <a href='mailto:support@spendlens.com' class='support-link'>support@spendlens.com</a>
+        </p>
+        <p style='margin: 10px 0; font-size: 12px;'>
+          This email was sent to
+          {{email}}.
+          <br />© 2025 SpendLens. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

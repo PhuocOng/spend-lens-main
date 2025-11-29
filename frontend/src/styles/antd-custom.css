@@ -1,0 +1,15 @@
+/* AntD Menu */
+.ant-menu-item-selected,
+.ant-menu-item-selected:focus,
+.ant-menu-item-selected:active {
+  border: 1px solid #ebebee;
+}
+
+.ant-menu > .ant-menu-item,
+.ant-menu-submenu-title {
+  font-weight: 500;
+}
+
+.ant-menu-sub .ant-menu-item {
+  font-weight: normal;
+}

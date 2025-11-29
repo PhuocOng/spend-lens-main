@@ -1,0 +1,38 @@
+services:
+  frontend:
+    build:
+      context: ${FRONTEND_REPO_PATH}
+      dockerfile: Dockerfile
+      target: development
+    environment:
+      - NODE_ENV=development
+    env_file:
+      - ${FRONTEND_REPO_PATH}/.env.development
+
+  backend:
+    build:
+      context: ${BACKEND_REPO_PATH}
+      dockerfile: Dockerfile
+      target: development
+    environment:
+      - NODE_ENV=development
+    env_file:
+      - ${BACKEND_REPO_PATH}/.env.development
+    volumes:
+      - migration_lock:/usr/src/app/migration
+      - ${BACKEND_REPO_PATH}/src:/usr/src/app/src
+      - ${BACKEND_REPO_PATH}/docs:/usr/src/app/docs
+      - ${BACKEND_REPO_PATH}/scripts:/usr/src/app/scripts
+
+  nginx:
+    build:
+      context: ${NGINX_PATH}
+      dockerfile: Dockerfile
+      target: development
+
+  redis:
+    ports:
+      - "6379:6379"
+
+volumes:
+  migration_lock:

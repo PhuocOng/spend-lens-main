@@ -1,0 +1,120 @@
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { Document } from 'mongoose';
+
+export type TransactionDocument = Transaction & Document;
+
+@Schema({ timestamps: true })
+export class Transaction {
+  @Prop({ required: true, unique: true })
+  transactionId: string;
+
+  @Prop({ required: true })
+  userId: string;
+
+  @Prop({ required: true })
+  itemId: string;
+
+  @Prop({ required: true })
+  accountId: string;
+
+  @Prop({ required: true })
+  amount: number; // Positive values when money goes out, negative when money comes in
+
+  @Prop()
+  isoCurrencyCode: string;
+
+  @Prop()
+  unofficialCurrencyCode: string;
+
+  @Prop([String])
+  category: string[];
+
+  @Prop()
+  categoryId: string;
+
+  @Prop()
+  type: string; // adjustment, atm, bank charge, bill payment, cash, cashback, cheque, direct debit, interest, purchase, standing order, transfer
+
+  @Prop()
+  subtype: string;
+
+  @Prop({ required: true })
+  name: string;
+
+  @Prop()
+  merchantName: string;
+
+  @Prop()
+  paymentChannel: string; // online, in store, atm, other
+
+  @Prop({ required: true })
+  date: Date;
+
+  @Prop({
+    type: {
+      address: String,
+      city: String,
+      region: String,
+      postalCode: String,
+      country: String,
+      lat: Number,
+      lon: Number,
+      storeNumber: String
+    },
+    required: false
+  })
+  location?: {
+    address: string;
+    city: string;
+    region: string;
+    postalCode: string;
+    country: string;
+    lat: number;
+    lon: number;
+    storeNumber: string;
+  };
+
+  @Prop({
+    type: {
+      referenceNumber: String,
+      ppdId: String,
+      payee: String,
+      byOrderOf: String,
+      payer: String,
+      paymentMethod: String,
+      paymentProcessor: String,
+      reason: String
+    },
+    required: false
+  })
+  paymentMeta?: {
+    referenceNumber: string;
+    ppdId: string;
+    payee: string;
+    byOrderOf: string;
+    payer: string;
+    paymentMethod: string;
+    paymentProcessor: string;
+    reason: string;
+  };
+
+  @Prop()
+  accountOwner: string;
+
+  @Prop({ default: false })
+  isPending: boolean;
+
+  @Prop({
+    type: {
+      primary: String,
+      detailed: String
+    },
+    required: false
+  })
+  personalFinanceCategory?: {
+    primary: string;
+    detailed: string;
+  };
+}
+
+export const TransactionSchema = SchemaFactory.createForClass(Transaction);

@@ -1,0 +1,6 @@
+export enum ETokenType {
+  ACCESS,
+  REFRESH,
+  RESET_PASSWORD,
+  VERIFY_ACCOUNT
+}

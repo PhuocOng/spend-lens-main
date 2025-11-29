@@ -1,0 +1,38 @@
+services:
+  frontend:
+    build:
+      context: ${FRONTEND_REPO_PATH}
+      dockerfile: Dockerfile
+      target: production
+    environment:
+      - NODE_ENV=production
+    env_file:
+      - ${FRONTEND_REPO_PATH}/.env.production
+    volumes:
+      - frontend_assets:/usr/share/nginx/html:ro
+
+  backend:
+    build:
+      context: ${BACKEND_REPO_PATH}
+      dockerfile: Dockerfile
+      target: production
+    environment:
+      - NODE_ENV=production
+    env_file:
+      - ${BACKEND_REPO_PATH}/.env.production
+    volumes:
+      - migration_lock:/usr/src/app/migration
+
+  # nginx:
+  #   build:
+  #     context: ${NGINX_PATH}
+  #     dockerfile: Dockerfile
+  #     target: production
+
+  redis:
+    ports:
+      - "6380:6379"
+
+volumes:
+  migration_lock:
+  frontend_assets:

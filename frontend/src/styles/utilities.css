@@ -1,0 +1,214 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Map clean variables to Tailwind theme */
+  --color-primary: var(--text-primary);
+  --color-secondary: var(--text-secondary);
+  --color-tertiary: var(--text-tertiary);
+  --color-muted: var(--text-muted);
+
+  /* ===== BRAND COLORS  ===== */
+  --color-brand: var(--primary);
+  --color-brand-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+
+  /* ===== BACKGROUND COLORS ===== */
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-tertiary: var(--bg-tertiary);
+  --color-bg-elevated: var(--bg-elevated);
+
+  /* ===== BORDER COLORS ===== */
+  --color-border-primary: var(--border-primary);
+  --color-border-secondary: var(--border-secondary);
+  --color-border-focus: var(--border-focus);
+}
+
+/* ==========================================================================
+   BASE STYLES
+   ========================================================================== */
+
+@layer base {
+  html {
+    font-family: var(--font-primary);
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    @apply antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+  }
+
+  /* Focus styles */
+  *:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-tertiary);
+  }
+
+  /* Selection */
+  ::selection {
+    background-color: color-mix(in srgb, var(--primary) 25%, transparent);
+    color: var(--text-primary);
+  }
+}
+
+/* ===== UTILITY CLASSES ===== */
+.text-gray-10 {
+  color: var(--gray-10);
+}
+.text-gray-20 {
+  color: var(--gray-20);
+}
+.text-gray-30 {
+  color: var(--gray-30);
+}
+.text-gray-40 {
+  color: var(--gray-40);
+}
+.text-gray-50 {
+  color: var(--gray-50);
+}
+.text-gray-60 {
+  color: var(--gray-60);
+}
+
+.bg-gray-10 {
+  background-color: var(--gray-10);
+}
+.bg-gray-20 {
+  background-color: var(--gray-20);
+}
+.bg-gray-30 {
+  background-color: var(--gray-30);
+}
+.bg-gray-40 {
+  background-color: var(--gray-40);
+}
+.bg-gray-50 {
+  background-color: var(--gray-50);
+}
+.bg-gray-60 {
+  background-color: var(--gray-60);
+}
+
+.text-green-60 {
+  color: var(--green-60);
+}
+.bg-green-20 {
+  background-color: var(--green-20);
+}
+.border-green-20 {
+  border-color: var(--green-20);
+}
+
+.text-red-60 {
+  color: var(--red-60);
+}
+.bg-red-20 {
+  background-color: var(--red-20);
+}
+.border-red-20 {
+  border-color: var(--red-20);
+}
+
+.text-blue-60 {
+  color: var(--blue-60);
+}
+.bg-blue-20 {
+  background-color: var(--blue-20);
+}
+.border-blue-20 {
+  border-color: var(--blue-20);
+}
+
+.text-purple-60 {
+  color: var(--purple-60);
+}
+.bg-purple-20 {
+  background-color: var(--purple-20);
+}
+.border-purple-20 {
+  border-color: var(--purple-20);
+}
+
+.text-yellow-60 {
+  color: var(--yellow-60);
+}
+.bg-yellow-20 {
+  background-color: var(--yellow-20);
+}
+.border-yellow-20 {
+  border-color: var(--yellow-20);
+}
+
+.text-orange-60 {
+  color: var(--orange-60);
+}
+.bg-orange-20 {
+  background-color: var(--orange-20);
+}
+.border-orange-20 {
+  border-color: var(--orange-20);
+}
+
+.text-pink-60 {
+  color: var(--pink-60);
+}
+.bg-pink-20 {
+  background-color: var(--pink-20);
+}
+.border-pink-20 {
+  border-color: var(--pink-20);
+}
+
+.text-sky-60 {
+  color: var(--sky-60);
+}
+.bg-sky-20 {
+  background-color: var(--sky-20);
+}
+.border-sky-20 {
+  border-color: var(--sky-20);
+}
+
+.text-turquoise-60 {
+  color: var(--turquoise-60);
+}
+.bg-turquoise-20 {
+  background-color: var(--turquoise-20);
+}
+.border-turquoise-20 {
+  border-color: var(--turquoise-20);
+}

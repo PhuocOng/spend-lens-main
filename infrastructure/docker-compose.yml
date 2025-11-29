@@ -1,0 +1,69 @@
+services:
+  frontend:
+    build:
+      context: ${FRONTEND_REPO_PATH}
+      dockerfile: Dockerfile
+    container_name: spendlens-frontend
+    expose:
+      - "3001"
+    ports:
+      - "3001:3001"
+    networks:
+      - app-network
+
+  backend:
+    build:
+      context: ${BACKEND_REPO_PATH}
+      dockerfile: Dockerfile
+    container_name: spendlens-backend
+    expose:
+      - "5001"
+    ports:
+      - "5001:5001"
+    restart: on-failure
+    networks:
+      - app-network
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # nginx:
+  #   container_name: spendlens-nginx
+  #   ports:
+  #     - "80:80"
+  #   networks:
+  #     - app-network
+  #   depends_on:
+  #     - backend
+  #   volumes:
+  #     - ${FRONTEND_REPO_PATH}/dist:/usr/share/nginx/html:ro
+
+  redis:
+    image: redis:alpine
+    container_name: spendlens-redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+    networks:
+      - app-network
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  app-network:
+    driver: bridge
+volumes:
+  pgadmin-data:
+  redis-data:
